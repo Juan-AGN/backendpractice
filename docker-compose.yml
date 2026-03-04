@@ -1,0 +1,23 @@
+services:
+  game-backpract:
+    container_name: game-backpract
+    build:
+      context: ./game/back
+    networks:
+      - game_networkpract
+    ports:
+      - "8888:8888"
+
+  game-frontpract:
+    container_name: game-frontpract
+    build:
+      context: ./game/front
+    networks:
+      - game_networkpract
+    ports:
+      - "7777:3000"
+
+networks:
+  game_networkpract:
+    name: game_networkpract
+    driver: bridge
